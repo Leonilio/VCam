@@ -25,8 +25,8 @@ static UIButton *g_floatButton = nil;
 @end
 
 static void setupFloatButton(void);
-static void handlePanGesture(UIPanGestureRecognizer *gesture);
-static void handleTapGesture(UITapGestureRecognizer *gesture);
+static void handlePanGesture(id self, SEL _cmd, UIPanGestureRecognizer *gesture);
+static void handleTapGesture(id self, SEL _cmd, UITapGestureRecognizer *gesture);
 
 static void setupFloatButton() {
     if (g_floatButton) return;
@@ -73,7 +73,7 @@ static void setupFloatButton() {
                     (IMP)handleTapGesture, "v@:@");
 }
 
-static void handlePanGesture(UIPanGestureRecognizer *gesture) {
+static void handlePanGesture(id self, SEL _cmd, UIPanGestureRecognizer *gesture) {
     UIView *btn = gesture.view;
     CGPoint translation = [gesture translationInView:btn.superview];
     btn.center = CGPointMake(btn.center.x + translation.x, btn.center.y + translation.y);
@@ -139,7 +139,7 @@ static UIViewController *findTopViewController(void) {
 
 static VCamImagePickerControllerDelegate *g_pickerDelegate = nil;
 
-static void handleTapGesture(UITapGestureRecognizer *gesture) {
+static void handlePanGesture(id self, SEL _cmd, UITapGestureRecognizer *gesture) {
     UIViewController *topVC = findTopViewController();
     if (!topVC) return;
     
