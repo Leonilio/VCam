@@ -1,7 +1,8 @@
 #import <UIKit/UIKit.h>
 #import <AVFoundation/AVFoundation.h>
 #import <CoreMedia/CoreMedia.h>
-#import <substrate.h>
+#import <objc/runtime.h>
+%config(generator=internal);
 #import "MediaManager.h"
 
 // ============================================================================
